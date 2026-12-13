@@ -66,7 +66,8 @@ export function initCursorReveal() {
     ctx.strokeRect(12, 12, rect.width - 24, rect.height - 24);
 
     ctx.fillStyle = 'rgba(73, 51, 38, 0.72)';
-    ctx.font = 'italic 500 22px "Cormorant Garamond", Georgia, serif';
+    const promptSize = rect.width < 460 ? 16 : 22;
+    ctx.font = `italic 500 ${promptSize}px "Cormorant Garamond", Georgia, serif`;
     ctx.textAlign = 'center';
     ctx.fillText('Hover or swipe to reveal your birthday note ✦', rect.width / 2, rect.height / 2);
   }

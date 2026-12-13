@@ -79,8 +79,16 @@ export function initPolaroidScrapbook() {
 
   // Make every Polaroid card smoothly draggable with mouse & touch
   const cardEls = board.querySelectorAll('.polaroid-card');
+  const isMobile = window.innerWidth < 768;
   cardEls.forEach((el) => {
     const baseRot = el.style.getPropertyValue('--base-rot') || '0deg';
+    if (isMobile) {
+      // Keep right-column Polaroids comfortably inside narrow mobile boards
+      const leftPct = parseFloat(el.style.left);
+      if (leftPct > 60) {
+        el.style.left = `${Math.min(leftPct, 60)}%`;
+      }
+    }
     gsap.set(el, { rotation: parseFloat(baseRot) });
   });
 
